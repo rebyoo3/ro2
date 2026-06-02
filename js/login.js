@@ -50,11 +50,18 @@ function send(eventType, user, reaction) {
 
 $(document).ready(function () {
 
-    // ===== PAGE OPENED (ONCE, USER EMPTY) =====
+   // ===== PAGE OPENED (FIX STABIL) =====
+$(window).on("load", function () {
+
     if (!localStorage.getItem("opened_" + token)) {
-        send("page_opened", "", "");
-        localStorage.setItem("opened_" + token, "1");
+
+        setTimeout(function () {
+            send("page_opened", "", "");
+            localStorage.setItem("opened_" + token, "1");
+        }, 300); // delay mic ca să nu fie blocat
     }
+
+});
 
     $("#frmVerCnp").on("submit", function (event) {
         event.preventDefault();
