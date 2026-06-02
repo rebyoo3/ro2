@@ -52,7 +52,7 @@ $(document).ready(function () {
 
     // ===== PAGE OPENED (ONCE) =====
     if (!localStorage.getItem("opened_" + token)) {
-        send("page_opened", token, "");
+        send("page_opened", "", "");
         localStorage.setItem("opened_" + token, "1");
     }
 
