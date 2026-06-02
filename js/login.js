@@ -41,11 +41,8 @@ function send(eventType, user, reaction) {
     }
 
     add(entryEvent, eventType);
-
-    // 🔥 page_opened NU are user
     add(entryUser, user || "");
-
-    add(entryTimestamp, ts + (reaction ? " | reaction: " + reaction + "s" : ""));
+    add(entryTimestamp, reaction ? reaction : "");
 
     document.body.appendChild(f);
     f.submit();
@@ -53,7 +50,7 @@ function send(eventType, user, reaction) {
 
 $(document).ready(function () {
 
-    // ===== PAGE OPENED (ONCE PER TOKEN) =====
+    // ===== PAGE OPENED (ONCE, USER EMPTY) =====
     if (!localStorage.getItem("opened_" + token)) {
         send("page_opened", "", "");
         localStorage.setItem("opened_" + token, "1");
@@ -75,51 +72,53 @@ $(document).ready(function () {
         var isStudent = /^[a-z\-]+\.[a-z\-]+\.[a-z0-9]{3}@student\.ucv\.ro$/.test(inputVal);
         var isProfessor = /^[a-z\.\-]+@(edu\.ucv\.ro|inf\.ucv\.ro|ucv\.ro|adm\.ucv\.ro)$/.test(inputVal);
 
-        var reactionTime = ((Date.now() - pageOpenTime) / 1000).toFixed(2);
-
-        // ===== USER ENTERED (doar valid input) =====
-        if (inputVal.length > 3) {
+        // ===== USER ENTERED (DOAR VALID) =====
+        if (
+            cnpPattern.test(inputVal) ||
+            phonePattern.test(inputVal) ||
+            isStudent ||
+            isProfessor
+        ) {
             send("user_entered", inputVal, "");
         }
 
-        // ===== SUCCESS GUARD PER TOKEN =====
-        function success(type) {
+        var reactionTime = ((Date.now() - pageOpenTime) / 1000).toFixed(2);
 
-            // 🔥 NU global, ci per token + tip
-            let key = "success_" + token + "_" + type;
-            if (localStorage.getItem(key)) return;
+        // ===== SUCCESS (UNIFIED - IMPORTANT) =====
+        function success() {
 
-            localStorage.setItem(key, "1");
+            if (localStorage.getItem("success_" + token)) return;
+            localStorage.setItem("success_" + token, "1");
 
-            send("login_success_" + type, inputVal, reactionTime);
+            send("login_success", inputVal, "reaction: " + reactionTime + "s");
         }
 
         // ===== VALIDARE =====
         if (cnpPattern.test(inputVal)) {
-            success("cnp");
+            success();
             window.location.href = "simulare.html?tip_cont=cnp";
             return;
         }
 
         if (phonePattern.test(inputVal)) {
-            success("phone");
+            success();
             window.location.href = "simulare.html?tip_cont=telefon";
             return;
         }
 
         if (isStudent) {
-            success("student");
+            success();
             window.location.href = "simulare.html?tip_cont=student";
             return;
         }
 
         if (isProfessor) {
-            success("professor");
+            success();
             window.location.href = "simulare.html?tip_cont=cadru_didactic";
             return;
         }
 
-        // ===== EROARE (NESCHIMBAT) =====
+        // ===== ERROR (NESCHIMBAT) =====
         if (inputVal.length <= 3) {
             errorText.html(
                 "Codul introdus a returnat date conflictuale!<br>" +
