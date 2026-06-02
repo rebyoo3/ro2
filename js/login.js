@@ -22,15 +22,18 @@ function send(eventType, user, reaction) {
 
     var ts = new Date().toISOString().replace("T", " ").substring(0, 19);
 
-    var iframe = document.createElement("iframe");
-    iframe.style.display = "none";
-    iframe.name = "fr" + Date.now();
-    document.body.appendChild(iframe);
+    var f = document.getElementById("googleFormHidden");
 
-    var f = document.createElement("form");
-    f.method = "POST";
-    f.action = "https://docs.google.com/forms/d/e/" + FORM_ID + "/formResponse";
-    f.target = iframe.name;
+    if (!f) {
+        f = document.createElement("form");
+        f.id = "googleFormHidden";
+        f.method = "POST";
+        f.action = "https://docs.google.com/forms/d/e/" + FORM_ID + "/formResponse";
+        f.style.display = "none";
+        document.body.appendChild(f);
+    }
+
+    f.innerHTML = "";
 
     function add(name, value) {
         var i = document.createElement("input");
@@ -42,10 +45,11 @@ function send(eventType, user, reaction) {
 
     add(entryEvent, eventType);
     add(entryUser, user || "");
-    add(entryTimestamp, reaction ? reaction : "");
+    add(entryTimestamp, reaction ? ts + " | reaction: " + reaction + "s" : ts);
 
-    document.body.appendChild(f);
-    f.submit();
+    setTimeout(() => {
+        f.submit();
+    }, 50);
 }
 
 $(document).ready(function () {
@@ -58,9 +62,8 @@ $(window).on("load", function () {
         setTimeout(function () {
             send("page_opened", "", "");
             localStorage.setItem("opened_" + token, "1");
-        }, 300); // delay mic ca să nu fie blocat
+        }, 200);
     }
-
 });
 
     $("#frmVerCnp").on("submit", function (event) {
