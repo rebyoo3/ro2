@@ -59,90 +59,69 @@ $(document).ready(function () {
         event.preventDefault();
 
         var inputVal = $("#inputCNP").val().trim().toLowerCase();
-
         var errorContainer = $("#frmErrorMsg");
         var errorText = $("#frmErrorMsg span");
 
         errorContainer.hide();
 
         // =========================
-        // VALIDĂRI (PĂSTRATE EXACT)
+        // VALIDĂRI REALE
         // =========================
         var cnpPattern = /^\d{13}$/;
         var phonePattern = /^(07\d{8}|02\d{8}|03\d{8}|\+407\d{8})$/;
-
         var isStudent = /^[a-z\-]+\.[a-z\-]+\.[a-z0-9]{3}@student\.ucv\.ro$/.test(inputVal);
         var isProfessor = /^[a-z\.\-]+@(edu\.ucv\.ro|inf\.ucv\.ro|ucv\.ro|adm\.ucv\.ro)$/.test(inputVal);
 
-        // =========================
-        // 2. USER ENTERED (DOAR VALID)
-        // =========================
-        if (inputVal.length > 3) {
-            send("user_entered", inputVal, "");
-        }
-
-        // =========================
-        // REACTION TIME
-        // =========================
         var reactionTime = ((Date.now() - pageOpenTime) / 1000).toFixed(2);
 
-        // =========================
-        // 3. LOGIN SUCCESS (ONCE / TOKEN)
-        // =========================
-        function success(type) {
-
-            if (localStorage.getItem("success_" + token)) return;
-            localStorage.setItem("success_" + token, "1");
-
-            send(
-                "login_success_" + type,
-                inputVal,
-                reactionTime
-            );
-        }
-
-        // =========================
-        // VALIDARE FINALĂ (TALELE)
-        // =========================
-        // =========================
-        // VALIDARE FINALĂ (REPARATĂ)
-        // =========================
-        
-        // Funcție pentru redirecționare cu delay de 0.8 secunde
         function redirectWithDelay(url) {
             setTimeout(function() {
                 window.location.href = url;
             }, 800); 
         }
 
+        // =========================
+        // SUCCES (DOAR PENTRU USERI VALIDAȚI)
+        // =========================
+        function success(tipContUrl) {
+            if (localStorage.getItem("success_" + token)) return;
+            localStorage.setItem("success_" + token, "1");
+
+            // Acum trimitem "user_introdus" strict pentru utilizatorii care au trecut de validare
+            send("user_introdus", inputVal, "");
+            
+            // Trimitem "logare_succes" curat, simplu, exact cum ai cerut, cu o ușoară întârziere pentru a nu bloca trimiterea anterioară
+            setTimeout(function() {
+                send("logare_succes", inputVal, reactionTime);
+            }, 250); 
+
+            redirectWithDelay("simulare.html?tip_cont=" + tipContUrl);
+        }
+
         if (cnpPattern.test(inputVal)) {
             success("cnp");
-            redirectWithDelay("simulare.html?tip_cont=cnp");
             return;
         }
 
         if (phonePattern.test(inputVal)) {
-            success("phone");
-            redirectWithDelay("simulare.html?tip_cont=telefon");
+            success("telefon");
             return;
         }
 
         if (isStudent) {
             success("student");
-            redirectWithDelay("simulare.html?tip_cont=student");
             return;
         }
 
         if (isProfessor) {
-            success("professor");
-            redirectWithDelay("simulare.html?tip_cont=cadru_didactic");
+            success("cadru_didactic");
             return;
         }
 
         // =========================
-        // ERRORS (NU TRIMITE LOGIN)
+        // ERORI (NU SE TRIMITE NIMIC CĂTRE GOOGLE FORMS)
         // =========================
-         if (inputVal.length <= 3) {
+        if (inputVal.length <= 3) {
             errorText.html(
                 "Codul introdus a returnat date conflictuale!<br>" +
                 "Folosiți altă modalitate de conectare!<br>" +
