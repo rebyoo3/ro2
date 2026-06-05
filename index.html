@@ -1,4 +1,4 @@
-<!DOCTYPE html><html class="no-js" lang="ro"><head>
+<!DOCTYPE html><html class="no-js"><head>
 	<meta charset="utf-8">
 	<title>Evidența Studenților - Universitatea din Craiova</title>
 	<meta name="description" content="Evidența Studenților - Universitatea din Craiova">
@@ -15,6 +15,7 @@
 <script src="js/modernizr.custom.js"></script>
 <link href="css/toggle-switch.css" rel="stylesheet">
 
+
 <link rel="stylesheet" href="css/bootstrap.min.css">
 <link rel="stylesheet" href="css/bootstrap-theme.min.css">
 
@@ -28,6 +29,7 @@
 
 <link href="css/dataTables.dataTables.css" rel="stylesheet">
 <link href="css/buttons.dataTables.css" rel="stylesheet">
+
 
 <link href="css/datatables.css" rel="stylesheet">
 <link href="css/flag-icons.min.css" rel="stylesheet">
@@ -85,20 +87,20 @@ var aCode = '2B4w7nG0HIlusLV9y/ua1w==';
 					   
 					   <div class="slide-menu-group col-md-4">
 						  <div class="footer-top__nav collapse">
-							<a class="footer-top__link footer-top__link--twitter" href="https://www.ucv.ro" target="_blank">Universitatea din Craiova</a> 
+							<a class="footer-top__link footer-top__link--twitter" href="https://www.ucv.ro">Universitatea din Craiova</a> 
 						  </div>
 					   </div>
 					   <div class="slide-menu-group col-md-4">
 							<div class="title"> Documentatie & Ajutor </div>
 							<div class="body">
-								<a class="link" href="https://www.ucv.ro/studenti/" target="_blank">Intrebari frecvente</a>
-								<a class="link" href="https://www.ucv.ro/studenti/" target="_blank">Documentatie utilizare</a>
+								<a class="link" data-toggle="modal" data-target="#infoModal" data-backdrop="static" data-keyboard="true" data-remotesource="faq.content.php" href="#">Intrebari frecvente</a>
+								<a class="link" data-toggle="modal" data-target="#infoModal" data-backdrop="static" data-keyboard="true" data-remotesource="userguide.content.php" href="#">Documentatie utilizare</a>
 							</div>
 					   </div>
 					   <div class="slide-menu-group col-md-4">
 							<div class="title"> Profil </div>
 							<div class="body">
-								<a class="link" href="https://evstud.ucv.ro/contact/" target="_blank">Contul meu</a>
+								<a class="link" href="https://evstud.ucv.ro/contact/">Contul meu</a>
 								<a class="link" href="#">Setari</a>
 							</div>
 					   </div>
@@ -175,10 +177,10 @@ Universitatea din Craiova.</h1>
 </form>
 				
 				<p class="reset-lnk">
-					<a class="link btn-common btn-std tranz-01 grow separator-bottom" href="https://evstud.ucv.ro/recuperare.php" target="_blank">Ai uitat contul? Recuperare parola.</a>
+					<a class="link btn-common btn-std tranz-01 grow separator-bottom" data-toggle="modal" data-target="#infoModal" data-backdrop="static" data-keyboard="true" data-remotesource="recuperare-parola.content.php" href="#">Ai uitat contul? Recuperare parola.</a>
 				</p>
 				<div class="register_account">
-					<a class="link btn-common btn-std tranz-01 grow separator-bottom" href="https://evstud.ucv.ro/inscriere.php" target="_blank"><i class="fa fa-user-plus" aria-hidden="true"></i> Înregistrează un cont nou (înscriere online)</a>
+					<a class="link btn-common btn-std tranz-01 grow separator-bottom" data-toggle="modal" data-target="#infoModal" data-backdrop="static" data-keyboard="true" data-remotesource="creeaza_cont.content.php" href="#"><i class="fa fa-user-plus" aria-hidden="true"></i> Înregistrează un cont nou (înscriere online)</a>
 				</div>
 			</div>
 		</div>
@@ -213,7 +215,7 @@ Pentru login, utilizatorul tip student poate utiliza drept cod de acces, la aleg
 Adresa institutionala se formează astfel: <b>nume.prenume.cod@student.ucv.ro</b>, unde <i>cod</i> este o secventa aleatoare de 3 caractere, generata de aplicatie in momentul crearii contului.
 <br>Daca nu cunoașteţi adresa de email institutionala o puteti afla din profilul personal, accesandu-l pe baza CNP, telefon sau adresa de email personala declarata la inmatriculare.
 <br>Puteti recupera parola de conectare accesati linkul <b>Recuperare parola</b> si utilizand CNP sau adresa de mail personala. Lipsa unei adrese personale valide va duce la imposibilitatea de a va recupera parola, in acest caz solicitati informatia secretariatului dvs.
-</div>
+      </div>
     </div>
   </div>
   <div class="panel panel-default">
@@ -235,7 +237,7 @@ Pentru login, utilizatorul de tip angajat al Universității din Craiova poate u
 </ul>
 Adresa institutionala se formează astfel: <b>prenume.nume@edu.ucv.ro</b> sau <b>prenume.nume@adm.ucv.ro</b>.
 <br>Puteti recupera parola de conectare accesati linkul Recuperare cont si utilizand adresa de mail personala. Lipsa unei adrese personale valide va duce la imposibilitatea de a va recupera sau modifica parola.
-</div>
+      </div>
     </div>
   </div>
   <div class="panel panel-default">
@@ -250,7 +252,7 @@ Adresa institutionala se formează astfel: <b>prenume.nume@edu.ucv.ro</b> sau <b
       <div class="panel-body">
 Folositi link-ul <b>Recuperare parola</b> si introduceti codul dumneavoastra de utilizator.
 <br>Un mesaj cu informatii referitoare la parola sau la procedura de modificare a acesteia va fi trimis la adresa de email personala. In cazul in care adresa nu este corecta sau indisponibila nu va puteti reseta parola fara sa apelati la ajutorul secretariatului dumneavoastra.
-</div>
+      </div>
     </div>
   </div>
   <div class="panel panel-default">
@@ -263,7 +265,7 @@ Folositi link-ul <b>Recuperare parola</b> si introduceti codul dumneavoastra de 
     </div>
     <div id="collapseFour" class="panel-collapse collapse">
       <div class="panel-body">
-Folositi esta optiune daca doriti sa va inscrieti on-line intr-o sesiune de admitere la Universitatea din Craiova.<br>
+Folositi aceasta optiune daca doriti sa va inscrieti on-line intr-o sesiune de admitere la Universitatea din Craiova.<br>
 Pentru finalizarea inregistrarii contului, este necesara confirmarea operatiei, prin completarea codului trimis in adresa dvs. de email.
 <br>Pentru detalii privind procesul de inscriere:
 <ul>
@@ -307,10 +309,10 @@ Pentru finalizarea inregistrarii contului, este necesara confirmarea operatiei, 
                <div class="col-xs-3 footer-nav-group">
 					<div class="title"> Portal UCV </div>
 					<div class="body">
-						<a class="link btn-common btn-std tranz-01 grow separator-bottom" href="https://www.ucv.ro/" target="_blank">Despre</a>
-						<a class="link btn-common btn-std tranz-01 grow separator-bottom" href="https://www.ucv.ro/contact/" target="_blank">Contact</a>
-						<a class="link btn-common btn-std tranz-01 grow separator-bottom" href="https://evstud.ucv.ro/contact/" target="_blank">Ajutor</a>
-						<a class="link btn-common btn-std tranz-01 grow separator-bottom" href="https://evstud.ucv.ro/recuperare.php" target="_blank">Recuperare parola</a>
+						<a class="link btn-common btn-std tranz-01 grow separator-bottom" data-toggle="modal" data-target="#infoModal" data-backdrop="static" data-keyboard="true" data-remotesource="despre.content.php" href="#">Despre</a>
+						<a class="link btn-common btn-std tranz-01 grow separator-bottom" data-toggle="modal" data-target="#infoModal" data-backdrop="static" data-keyboard="true" data-remotesource="contact.content.php" href="#">Contact</a>
+						<a class="link btn-common btn-std tranz-01 grow separator-bottom" data-toggle="modal" data-target="#infoModal" data-backdrop="static" data-keyboard="true" data-remotesource="ajutor.content.php" href="#">Ajutor</a>
+						<a class="link btn-common btn-std tranz-01 grow separator-bottom" data-toggle="modal" data-target="#infoModal" data-backdrop="static" data-keyboard="true" data-remotesource="recuperare-parola.content.php" href="#">Recuperare parola</a>
 					</div>
                </div>
                <div class="col-xs-3 footer-nav-group">
@@ -332,9 +334,9 @@ Pentru finalizarea inregistrarii contului, este necesara confirmarea operatiei, 
                <div class="col-xs-3 footer-nav-group">
 					<div class="title"> Suport </div>
 					<div class="body">
-						<a class="link btn-common btn-std tranz-01 grow separator-bottom" href="https://www.ucv.ro/site/acces/termeni_si_conditii.php" target="_blank">Termeni și condiții</a>
+						<a class="link btn-common btn-std tranz-01 grow separator-bottom" data-toggle="modal" data-target="#infoModal" data-backdrop="static" data-keyboard="true" data-remotesource="tos.content.php" href="#">Termeni și condiții</a>
 						<a class="link" target="_blank" href="https://www.ucv.ro/site/acces/protectia_datelor_cu_caracter_personal.php">Prelucrarea datelor cu caracter personal</a>
-<a class="link btn-common btn-std tranz-01 grow separator-bottom" href="https://www.ucv.ro/site/acces/politica_de_utilizare_cookie-uri.php" target="_blank">Politica de utilizare Cookie-uri</a>
+<a class="link btn-common btn-std tranz-01 grow separator-bottom" data-toggle="modal" data-target="#infoModal" data-backdrop="static" data-keyboard="true" data-remotesource="cookie.content.php" href="#">Politica de utilizare Cookie-uri</a>
 						<a class="link" target="_blank" href="http://www.anpc.gov.ro/">ANPC</a>
 					</div>
                </div>
@@ -359,7 +361,7 @@ Pentru finalizarea inregistrarii contului, este necesara confirmarea operatiei, 
                <div class="col-xs-6">
 					<div class="links">
 						<a class="one-link" href="https://www.ucv.ro" target="_blank">Universitatea din Craiova</a>
-<a class="one-link" href="index.html">Logout</a>
+<a class="one-link" href="https://evstud.ucv.ro/logout.php">Logout</a>
 					</div>
                </div>
             </div>
@@ -393,9 +395,7 @@ function $buo_f(){
 try {document.addEventListener("DOMContentLoaded", $buo_f,false)}
 catch(e){window.attachEvent("onload", $buo_f)}
 </script>
-<script> window.interdeal = { "sitekey": "8b641cb928344868600f5c871382ea0c", "Position": "Left", "Menulang": "RO", "domains": { "js": "https://cdn.equalweb.com/", "acc": "https://access.equalweb.com/" }, "btnStyle": { "vPosition": [ "50%", null ], "scale": [ "0.8", "0.8" ], "icon": { "type": 7, "shape": "semicircle", "outline": false } } };
-(function(doc, head, body){ var coreCall = doc.createElement('script'); coreCall.src = interdeal.domains.js + 'core/4.5.2/accessibility.js'; coreCall.defer = true; coreCall.integrity = 'sha512-GVvo5c2SV7jwI6rUxQrAjIT6u0WHdJ+pbzRZyzfhOUGMaiKekbDs26ipItwEjD9jCvaV1qWbWurNBQGF5eY9aw=='; coreCall.crossOrigin = 'anonymous'; coreCall.setAttribute('data-cfasync', true ); body? body.appendChild(coreCall) : head.appendChild(coreCall); })(document, document.head, document.body);
-</script><script src="js/accessibility.js" defer="" crossorigin="anonymous" data-cfasync="true"></script>
+<script> window.interdeal = { "sitekey": "8b641cb928344868600f5c871382ea0c", "Position": "Left", "Menulang": "RO", "domains": { "js": "https://cdn.equalweb.com/", "acc": "https://access.equalweb.com/" }, "btnStyle": { "vPosition": [ "50%", null ], "scale": [ "0.8", "0.8" ], "icon": { "type": 7, "shape": "semicircle", "outline": false } } }; (function(doc, head, body){ var coreCall = doc.createElement('script'); coreCall.src = interdeal.domains.js + 'core/4.5.2/accessibility.js'; coreCall.defer = true; coreCall.integrity = 'sha512-GVvo5c2SV7jwI6rUxQrAjIT6u0WHdJ+pbzRZyzfhOUGMaiKekbDs26ipItwEjD9jCvaV1qWbWurNBQGF5eY9aw=='; coreCall.crossOrigin = 'anonymous'; coreCall.setAttribute('data-cfasync', true ); body? body.appendChild(coreCall) : head.appendChild(coreCall); })(document, document.head, document.body); </script><script src="js/accessibility.js" defer="" crossorigin="anonymous" data-cfasync="true"></script>
 <script>
 //function $evcbapp_l_f(){var e = document.createElement("script");e.src = "//evstud.ucv.ro/widgets/cookie-bar/w.app.js";document.body.appendChild(e);};
 //try {document.addEventListener("DOMContentLoaded", $evcbapp_l_f,false)}catch(e){window.attachEvent("onload", $evcbapp_l_f)}
